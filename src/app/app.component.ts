@@ -10,4 +10,5 @@ import { RouterOutlet } from '@angular/router';
         ':host { display: block; min-height: 100vh; background: #eef2ff; font-family: Inter, system-ui, sans-serif; }'
     ]
 })
-export class AppComponent {}
+export class AppComponent {
+}
