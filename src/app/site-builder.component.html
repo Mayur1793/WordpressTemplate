@@ -1,0 +1,277 @@
+<div class="builder-page">
+  <nav class="builder-nav">
+    <a routerLink="/">← Back to templates</a>
+    <div class="nav-actions">
+      <!-- <button type="button" class="toggle-preview-button" (click)="togglePreview()">{{ showPreview ? 'Hide Preview' : 'Show Preview' }}</button> -->
+      <button type="button" class="publish-button" (click)="publishSite()">Save / Publish</button>
+    </div>
+  </nav>
+
+  @if (publishUrl || saveMessage) {
+    <div class="publish-info">
+      @if (saveMessage) {
+        <p class="publish-message">{{ saveMessage }}</p>
+      }
+      @if (publishUrl) {
+        <a class="publish-link" [href]="publishUrl" target="_blank" rel="noopener">Open public preview: {{ publishUrl }}</a>
+      }
+    </div>
+  }
+
+  @if (showPublishPopup) {
+    <div class="publish-popup-backdrop">
+      <div class="publish-popup">
+        <h2>Site Published</h2>
+        <p>Your public preview link is ready.</p>
+        <div class="publish-link-box">
+          <input readonly [value]="publishedLink" />
+          <button type="button" class="copy-button" (click)="copyLink()">Copy</button>
+        </div>
+        @if (copyStatus) {
+          <p class="copy-status">{{ copyStatus }}</p>
+        }
+        <button type="button" class="close-button" (click)="closePublishPopup()">Close</button>
+      </div>
+    </div>
+  }
+
+  <div class="builder-shell">
+    <aside class="editor-panel">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Editor</p>
+            <h2>{{ selectedTemplate?.name }}</h2>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Site title</label>
+          <input [(ngModel)]="pageData.header.title" (ngModelChange)="updateHeader()" />
+        </div>
+        <div class="form-group">
+          <label>Subtitle</label>
+          <input [(ngModel)]="pageData.header.subtitle" (ngModelChange)="updateHeader()" />
+        </div>
+        <div class="form-group">
+          <label>Logo URL</label>
+          <input [(ngModel)]="pageData.header.logo" (ngModelChange)="updateHeader()" />
+          <div class="logo-upload">
+            <label class="file-label">Or upload local image</label>
+            <input type="file" accept="image/*" (change)="onLogoSelected($event)" />
+            @if (pageData.header.logo) {
+              <div class="logo-preview">
+                <img [src]="pageData.header.logo" alt="Logo preview" />
+                <button type="button" class="remove-logo" (click)="clearLogo()">Remove</button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Theme</p>
+            <h3>Customize colors and fonts</h3>
+          </div>
+        </div>
+
+        <div class="color-grid">
+          <label>
+            Primary
+            <input type="color" [(ngModel)]="pageData.theme.primaryColor" (ngModelChange)="updateTheme()" />
+          </label>
+          <label>
+            Accent
+            <input type="color" [(ngModel)]="pageData.theme.accentColor" (ngModelChange)="updateTheme()" />
+          </label>
+          <label>
+            Background
+            <input type="color" [(ngModel)]="pageData.theme.backgroundColor" (ngModelChange)="updateTheme()" />
+          </label>
+          <label>
+            Text
+            <input type="color" [(ngModel)]="pageData.theme.textColor" (ngModelChange)="updateTheme()" />
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Font family</label>
+          <select [(ngModel)]="pageData.theme.fontFamily" (ngModelChange)="updateTheme()">
+            @for (font of fontOptions; track font) {
+              <option [value]="font">{{ font }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header" >
+          <div>
+            <p class="eyebrow">Sections</p>
+            <h3>Add or reorder blocks</h3>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          @for (type of sectionTypes; track type) {
+            <button type="button" class="section-add" (click)="addSection(type)">+ {{ type }}</button>
+          }
+        </div>
+
+        <div class="section-list">
+          @for (section of pageData.sections; track section; let i = $index) {
+            <div class="section-row">
+              <div class="section-top">
+                <div>
+                  <strong>{{ section.type | titlecase }}</strong>
+                  <small>{{ section.title || 'Edit section content' }}</small>
+                </div>
+                <div class="section-controls">
+                  <button type="button" (click)="moveSection(i, -1)">↑</button>
+                  <button type="button" (click)="moveSection(i, 1)">↓</button>
+                  <button type="button" class="remove" (click)="removeSection(i)">✕</button>
+                </div>
+              </div>
+              <div class="section-fields">
+                <label>Heading
+                  <input [(ngModel)]="section.title" (ngModelChange)="updateSection()" />
+                </label>
+                <label>Description
+                  <input [(ngModel)]="section.subtitle" (ngModelChange)="updateSection()" />
+                </label>
+                @if (section.type === 'feature' || section.type === 'about') {
+                  <label>
+                    Body text
+                    <textarea rows="3" [(ngModel)]="section.content" (ngModelChange)="updateSection()"></textarea>
+                  </label>
+                }
+                @if (section.type === 'image') {
+                  <label>
+                    Image URL
+                    <input [(ngModel)]="section.imageUrl" (ngModelChange)="updateSection()" />
+                  </label>
+                }
+                @if (section.type === 'video') {
+                  <label>
+                    Video URL
+                    <input [(ngModel)]="section.videoUrl" (ngModelChange)="updateSection()" />
+                  </label>
+                }
+                @if (section.type === 'button') {
+                  <label>
+                    Button text
+                    <input [(ngModel)]="section.buttonText" (ngModelChange)="updateSection()" />
+                  </label>
+                }
+                <div class="panel-divider"></div>
+                <div class="section-styles">
+                  <p class="eyebrow">Styles</p>
+                  <label>Text color
+                    <input type="color" [(ngModel)]="section.styles.textColor" (ngModelChange)="updateSection()" />
+                  </label>
+                  <label>Background color
+                    <input type="color" [(ngModel)]="section.styles.backgroundColor" (ngModelChange)="updateSection()" />
+                  </label>
+                  <label>Font family
+                    <select [(ngModel)]="section.styles.fontFamily" (ngModelChange)="updateSection()">
+                      @for (f of fontOptions; track f) {
+                        <option [value]="f">{{ f }}</option>
+                      }
+                    </select>
+                  </label>
+                  <label>Font size (px)
+                    <input type="number" min="8" max="144" [(ngModel)]="section.styles.fontSize" (ngModelChange)="updateSection()" />
+                  </label>
+                  <div class="style-toggle-row">
+                    <label style="display: flex !important;">
+                      <input type="checkbox" [(ngModel)]="section.styles.bold" (ngModelChange)="updateSection()" /> Bold
+                    </label>
+                    <label  style="display: flex !important;">
+                      <input type="checkbox" [(ngModel)]="section.styles.italic" (ngModelChange)="updateSection()" /> Italic
+                    </label>
+                  </div>
+                  <!-- <div class="style-sample" [ngStyle]="getSectionStyles(section)">{{ section.title || 'Preview text' }}</div> -->
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </aside>
+
+    @if (showPreview) {
+      <section class="preview-panel" [ngStyle]="{ '--primary-color': pageData.theme.primaryColor, '--accent-color': pageData.theme.accentColor, '--background-color': pageData.theme.backgroundColor, '--text-color': pageData.theme.textColor, 'font-family': pageData.theme.fontFamily }">
+        <div class="preview-body">
+          <header class="preview-header" [ngClass]="pageData.header.layout">
+            <img [src]="pageData.header.logo" alt="Site logo" class="preview-logo" />
+            <div>
+              <h1>{{ pageData.header.title }}</h1>
+              <p>{{ pageData.header.subtitle }}</p>
+            </div>
+          </header>
+          <div class="preview-sections" cdkDropList [cdkDropListData]="pageData.sections" (cdkDropListDropped)="dropSection($event)">
+            @for (section of pageData.sections; track trackBySection(i, section); let i = $index) {
+              <section class="preview-section" [ngClass]="section.type" [ngStyle]="getSectionStyles(section)" cdkDrag cdkDragBoundary=".preview-sections" cdkDragLockAxis="y" cdkDragPreviewClass="drag-preview" cdkDragPlaceholderClass="drag-placeholder" title="Drag this section to reorder">
+                <button class="drag-handle" title="Drag to reorder">≡</button>
+                @if (section.type === 'hero') {
+                  <div class="hero-block">
+                    <h2>{{ section.title }}</h2>
+                    <p>{{ section.subtitle }}</p>
+                    @if (section.buttonText) {
+                      <button class="preview-action">{{ section.buttonText }}</button>
+                    }
+                  </div>
+                }
+                @if (section.type === 'about') {
+                  <div class="about-block">
+                    <h3>{{ section.title }}</h3>
+                    <p>{{ section.content }}</p>
+                    <ul>
+                      @for (item of section.items; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+                @if (section.type === 'feature') {
+                  <div class="feature-block">
+                    <h3>{{ section.title }}</h3>
+                    <p>{{ section.content }}</p>
+                    <ul>
+                      @for (item of section.items; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  </div>
+                }
+                @if (section.type === 'image') {
+                  <div class="image-block">
+                    <img [src]="section.imageUrl" [alt]="section.title" />
+                    <div>
+                      <h3>{{ section.title }}</h3>
+                      <p>{{ section.subtitle }}</p>
+                    </div>
+                  </div>
+                }
+                @if (section.type === 'video') {
+                  <div class="video-block">
+                    <h3>{{ section.title }}</h3>
+                    <p>{{ section.subtitle }}</p>
+                    <div class="video-placeholder">{{ section.videoUrl }}</div>
+                  </div>
+                }
+                @if (section.type === 'button') {
+                  <div class="button-block">
+                    <button class="preview-action">{{ section.buttonText }}</button>
+                  </div>
+                }
+              </section>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+</div>

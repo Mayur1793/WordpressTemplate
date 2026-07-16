@@ -1,0 +1,25 @@
+<div class="template-gallery-page">
+  <div class="gallery-header">
+    <div>
+      <p class="eyebrow">Template Gallery</p>
+      <h1>Choose a website template</h1>
+    </div>
+    <p class="gallery-copy">Pick one of the ready-made site templates below to start editing in the page builder.</p>
+  </div>
+
+  <div class="template-grid">
+    @for (template of templates; track template) {
+      <button
+        class="template-card"
+        type="button"
+        (click)="selectTemplate(template)"
+        >
+        <img [src]="template.thumbnail" [alt]="template.name" />
+        <div class="template-copy">
+          <strong>{{ template.name }}</strong>
+          <p>{{ template.description }}</p>
+        </div>
+      </button>
+    }
+  </div>
+</div>

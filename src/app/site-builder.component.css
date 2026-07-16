@@ -1,0 +1,501 @@
+.builder-page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.builder-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.builder-nav a,
+.builder-nav a,
+.publish-button {
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  background: white;
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.publish-button {
+  background: #1d4ed8;
+  color: white;
+  border-color: transparent;
+}
+
+.builder-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 1.5rem;
+}
+
+/* Make panels independently scrollable and fit the viewport */
+.builder-shell {
+  height: calc(100vh - 160px);
+}
+
+.editor-panel,
+.preview-panel {
+  overflow: auto;
+  max-height: 100%;
+}
+
+.publish-info {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 18px;
+}
+
+.publish-message {
+  margin: 0;
+  color: #0f172a;
+}
+
+.publish-link {
+  color: #0369a1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.publish-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.publish-popup {
+  width: min(560px, 100%);
+  background: white;
+  border-radius: 28px;
+  padding: 2rem;
+  box-shadow: 0 35px 80px rgba(15, 23, 42, 0.18);
+  display: grid;
+  gap: 1rem;
+}
+
+.publish-popup h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.publish-link-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+.publish-link-box input {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.copy-button,
+.close-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.copy-button {
+  background: #1d4ed8;
+  color: white;
+}
+
+.close-button {
+  background: #e2e8f0;
+  color: #0f172a;
+  justify-self: start;
+}
+
+.copy-status {
+  margin: 0;
+  color: #0f172a;
+}
+
+.style-sample {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(15,23,42,0.03);
+  display: inline-block;
+}
+
+.section-styles {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.style-toggle-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.section-styles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.logo-upload {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.logo-preview {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.logo-preview img {
+  height: 40px;
+  width: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+.remove-logo {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.editor-panel {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.panel {
+  border-radius: 24px;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toggle-preview-button {
+  background: #e2e8f0;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.panel-header h3 {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.form-group,
+.color-grid label,
+.section-fields label {
+  display: block;
+  margin-top: 1rem;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  font: inherit;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.section-actions {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.section-add {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+
+.section-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.section-row {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 1rem;
+  background: #f8fafc;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.section-top strong {
+  display: block;
+}
+
+.section-top small {
+  color: #64748b;
+}
+
+.section-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.section-controls button {
+  border: none;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  width: 2.4rem;
+  height: 2.4rem;
+  cursor: pointer;
+}
+
+.section-controls .remove {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.section-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.preview-panel {
+  border-radius: 24px;
+  padding: 1.5rem;
+  background: var(--background-color, #ffffff);
+  color: var(--text-color, #0f172a);
+  font-family: var(--font-family, Inter, system-ui, sans-serif);
+  min-height: 100%;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.preview-body {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.preview-logo {
+  width: 160px;
+  height: auto;
+}
+
+.preview-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+}
+
+.preview-header p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.preview-sections {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.preview-section {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  cursor: grab;
+}
+
+.preview-section.cdk-dragging {
+  cursor: grabbing;
+}
+
+.drag-handle {
+  display: none;
+}
+
+.cdk-drag-preview,
+.drag-preview {
+  box-shadow: 0 20px 40px rgba(2,6,23,0.12);
+  transform: rotate(0deg) !important;
+  width: auto !important;
+}
+
+.cdk-drag-placeholder,
+.drag-placeholder {
+  border: 2px dashed rgba(15,23,42,0.08);
+  background: rgba(255,255,255,0.75);
+  min-height: 56px;
+  border-radius: 18px;
+}
+
+.preview-sections {
+  position: relative;
+}
+
+.preview-section {
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.hero-block h2,
+.about-block h3,
+.feature-block h3,
+.image-block h3,
+.video-block h3 {
+  margin-top: 0;
+}
+
+.hero-block {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-block h2 {
+  font-size: 1.8rem;
+}
+
+.preview-action {
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.35rem;
+  background: var(--primary-color, #1d4ed8);
+  color: white;
+  cursor: pointer;
+}
+
+.about-block ul,
+.feature-block ul {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.about-block li,
+.feature-block li {
+  margin-bottom: 0.5rem;
+}
+
+.image-block {
+  display: grid;
+  gap: 1rem;
+}
+
+.image-block img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.video-block {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.video-placeholder {
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.05);
+  color: rgba(15, 23, 42, 0.75);
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+
+.button-block {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 1150px) {
+  .builder-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .builder-page,
+  .builder-shell,
+  .editor-panel,
+  .preview-panel {
+    padding: 1rem;
+  }
+
+  .section-actions {
+    grid-template-columns: 1fr;
+  }
+}
